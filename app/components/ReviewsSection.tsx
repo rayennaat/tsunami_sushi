@@ -45,7 +45,7 @@ export function ReviewsSection() {
 
   return (
     <section id="reviews" className="bg-nori px-5 py-20 text-rice sm:px-8 lg:py-28">
-      <div className="mx-auto flex max-w-7xl flex-col items-center text-center">
+      <div data-reveal className="mx-auto flex max-w-7xl flex-col items-center text-center">
         <h2
           className={`${japaneseDisplay.className} text-5xl uppercase leading-none tracking-[0.08em] text-ginger sm:text-6xl lg:text-7xl`}
         >
@@ -58,7 +58,7 @@ export function ReviewsSection() {
         <div className="mt-10 flex h-[390px] w-full flex-col items-center justify-center sm:mt-12 sm:h-[350px] lg:h-[320px]">
           <blockquote
             key={activeReview}
-            className="mx-auto max-w-4xl px-1 font-display text-lg leading-relaxed text-rice sm:px-6 sm:text-xl lg:text-2xl lg:leading-relaxed"
+            className="review-enter mx-auto max-w-4xl px-1 font-display text-lg leading-relaxed text-rice sm:px-6 sm:text-xl lg:text-2xl lg:leading-relaxed"
             aria-live="polite"
           >
             “{review.text}”
@@ -81,7 +81,7 @@ export function ReviewsSection() {
             type="button"
             onClick={showPreviousReview}
             aria-label="Show previous review"
-            className="grid size-12 place-items-center rounded-full border border-rice/30 text-rice transition hover:border-ginger hover:bg-ginger hover:text-nori focus:outline-none focus:ring-2 focus:ring-ginger focus:ring-offset-2 focus:ring-offset-nori"
+            className="grid size-12 place-items-center rounded-full border active:scale-95 border-rice/30 text-rice transition hover:border-ginger hover:bg-ginger hover:text-nori focus:outline-none focus:ring-2 focus:ring-ginger focus:ring-offset-2 focus:ring-offset-nori"
           >
             <ChevronLeft className="size-5" aria-hidden="true" />
           </button>
@@ -89,7 +89,7 @@ export function ReviewsSection() {
             type="button"
             onClick={showNextReview}
             aria-label="Show next review"
-            className="grid size-12 place-items-center rounded-full border border-rice/30 text-rice transition hover:border-ginger hover:bg-ginger hover:text-nori focus:outline-none focus:ring-2 focus:ring-ginger focus:ring-offset-2 focus:ring-offset-nori"
+            className="grid size-12 place-items-center rounded-full border active:scale-95 border-rice/30 text-rice transition hover:border-ginger hover:bg-ginger hover:text-nori focus:outline-none focus:ring-2 focus:ring-ginger focus:ring-offset-2 focus:ring-offset-nori"
           >
             <ChevronRight className="size-5" aria-hidden="true" />
           </button>

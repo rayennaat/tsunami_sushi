@@ -13,7 +13,7 @@ export function SocialsSection() {
   return (
     <footer id="socials" className="bg-ink px-5 pt-16 pb-8 text-rice sm:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-10 border-b border-rice/10 pb-10 sm:grid-cols-[1.3fr_1fr_1fr]">
+        <div data-reveal className="grid gap-10 border-b border-rice/10 pb-10 sm:grid-cols-[1.3fr_1fr_1fr]">
           <div>
             <a href="#top" className="inline-flex items-center gap-2">
               <span className="grid size-9 place-items-center rounded-full bg-tuna text-rice">
@@ -54,7 +54,7 @@ export function SocialsSection() {
                   key={name}
                   href={href}
                   aria-label={name}
-                  className="grid size-10 place-items-center rounded-full border border-rice/15 text-rice/75 transition hover:border-tuna hover:text-tuna focus:outline-none focus:ring-2 focus:ring-tuna"
+                  className="grid size-10 place-items-center rounded-full border motion-safe:hover:-translate-y-1 active:scale-95 border-rice/15 text-rice/75 transition hover:border-tuna hover:text-tuna focus:outline-none focus:ring-2 focus:ring-tuna"
                 >
                   <Icon className="size-4" aria-hidden="true" />
                 </a>

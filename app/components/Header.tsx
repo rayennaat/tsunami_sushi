@@ -6,7 +6,7 @@ const navItems = ["About", "Menu", "Reservation", "Reviews", "Socials"];
 export function Header() {
   return (
     <header className="absolute inset-x-0 top-0 z-30">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
+      <div data-reveal className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
         <a
           href="#top"
           className="flex min-h-11 items-center gap-2 rounded-full bg-rice/90 px-3 text-ink shadow-sm backdrop-blur transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-tuna focus:ring-offset-2 focus:ring-offset-rice"

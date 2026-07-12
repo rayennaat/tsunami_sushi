@@ -143,7 +143,7 @@ export function AboutSection() {
       `}</style>
 
       <div className="mx-auto grid max-w-7xl gap-12 py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-28">
-        <div className="max-w-2xl">
+        <div data-reveal="left" className="max-w-2xl">
           <p className={`${japaneseDisplay.className} text-xl tracking-[0.08em] text-ginger`}>
             About Tsunami
           </p>
@@ -165,18 +165,21 @@ export function AboutSection() {
 
         <div className="relative mx-auto hidden h-[320px] w-full max-w-md sm:block lg:h-[400px]">
           <div
+            data-reveal="fade" data-sticker="1"
             className="absolute left-2 top-2 w-40 drop-shadow-2xl lg:w-48"
             style={{ animation: "sushi-float-a 7s ease-in-out infinite" }}
           >
             <NigiriPiece className="w-full" />
           </div>
           <div
+            data-reveal="fade" data-sticker="2"
             className="absolute right-0 top-16 w-32 drop-shadow-2xl lg:w-40"
             style={{ animation: "sushi-float-b 8.5s ease-in-out infinite", animationDelay: "0.6s" }}
           >
             <MakiPiece className="w-full" />
           </div>
           <div
+            data-reveal="fade" data-sticker="3"
             className="absolute bottom-0 left-1/4 w-40 drop-shadow-2xl lg:w-48"
             style={{ animation: "sushi-float-c 9.5s ease-in-out infinite", animationDelay: "1.2s" }}
           >

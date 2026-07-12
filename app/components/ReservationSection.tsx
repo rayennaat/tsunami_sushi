@@ -12,7 +12,7 @@ export function ReservationSection({ counterImage }: ReservationSectionProps) {
   return (
     <section id="reservation" className="w-full bg-ink text-rice">
       <div className="grid w-full bg-ink lg:min-h-[630px] lg:grid-cols-2 py-6">
-        <div className="flex flex-col justify-center px-5 py-10 sm:px-8 lg:px-16 lg:py-12">
+        <div data-reveal="left" className="flex flex-col justify-center px-5 py-10 sm:px-8 lg:px-16 lg:py-12">
           <p className={`${japaneseDisplay.className} text-3xl tracking-[0.08em] text-ginger`}>
             Reservation
           </p>
@@ -40,7 +40,7 @@ export function ReservationSection({ counterImage }: ReservationSectionProps) {
           </div>
         </div>
 
-        <div className="relative min-h-[260px] lg:min-h-full">
+        <div data-reveal="right" style={{ "--reveal-delay": "90ms" } as React.CSSProperties} className="relative min-h-[260px] lg:min-h-full">
           <Image
             src={counterImage}
             alt="Sushi chef preparing nigiri at a restaurant counter"

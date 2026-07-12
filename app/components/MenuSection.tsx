@@ -26,14 +26,14 @@ export function MenuSection() {
   return (
     <section id="menu" className="px-5 py-20 sm:px-8 lg:py-22">
       <div className="mx-auto max-w-7xl">
-        <div className="text-center">
+        <div data-reveal className="text-center">
           <h2 className={`${japaneseDisplay.className} text-5xl leading-tight tracking-[0.12em] text-tuna sm:text-6xl lg:text-7xl pb-16`}>
             Our menu
           </h2>
         </div>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-          <div className="overflow-hidden rounded-lg bg-ink shadow-soft">
+          <div data-reveal="left" className="overflow-hidden rounded-lg bg-ink shadow-soft">
             <div className="relative aspect-square w-full">
               <Image
                 src="/menu33.png"
@@ -46,7 +46,7 @@ export function MenuSection() {
             </div>
           </div>
 
-          <div>
+          <div data-reveal="right" style={{ "--reveal-delay": "90ms" } as React.CSSProperties}>
             <p className="max-w-2xl text-lg leading-8 text-soy/76">
               Browse the Tsunami menu by what you feel like eating: something fresh, something bold, or something made to share.
             </p>
@@ -55,7 +55,7 @@ export function MenuSection() {
               {menuHighlights.map(({ icon: Icon, title, text }) => (
                 <article
                   key={title}
-                  className="rounded-lg border border-soy/10 bg-white/75 p-5 shadow-sm backdrop-blur transition hover:border-tuna/30 hover:bg-white"
+                  className="rounded-lg border border-soy/10 bg-white/75 p-5 shadow-sm backdrop-blur transition duration-300 motion-safe:hover:-translate-y-1 hover:border-tuna/30 hover:bg-white"
                 >
                   <div className="flex gap-4">
                     <div className="grid size-12 shrink-0 place-items-center rounded-full bg-tuna/10 text-tuna">
