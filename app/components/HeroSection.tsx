@@ -1,5 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { Yusei_Magic } from "next/font/google";
+
+const japaneseDisplay = Yusei_Magic({ subsets: ["latin"], weight: "400" });
 
 type HeroSectionProps = {
   heroImage: string;
@@ -21,14 +24,10 @@ export function HeroSection({ heroImage }: HeroSectionProps) {
 
       <div className="relative z-10 mx-auto flex min-h-dvh max-w-7xl items-center px-5 pb-14 pt-32 sm:px-8">
         <div className="max-w-3xl">
-          <h1 className="font-display text-6xl font-bold leading-[0.92] sm:text-7xl lg:text-8xl">
+          <h1 className={`${japaneseDisplay.className} pb-10 text-6xl leading-[1.02] tracking-[-0.03em] sm:text-7xl lg:text-8xl`}>
             Sushi with the force of a wave.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-rice/86 sm:text-xl">
-            Tsunami Sushi serves precise nigiri, dramatic signature rolls, and
-            seasonal omakase in a warm, intimate dining room built around the chef counter.
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
               href="/reservation"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-tuna px-7 text-base font-bold text-white transition hover:bg-[#bd332e] focus:outline-none focus:ring-2 focus:ring-ginger focus:ring-offset-2 focus:ring-offset-ink"

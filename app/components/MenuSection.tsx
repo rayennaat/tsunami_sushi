@@ -34,13 +34,13 @@ export function MenuSection() {
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div className="overflow-hidden rounded-lg bg-ink shadow-soft">
-            <div className="relative min-h-[340px] sm:min-h-[460px] lg:min-h-[560px]">
+            <div className="relative aspect-square w-full">
               <Image
-                src="/pic12.jpg"
+                src="/menu33.png"
                 alt="Fresh sushi dish from the Tsunami Sushi menu"
                 fill
                 sizes="(min-width: 1024px) 46vw, 100vw"
-                className="object-cover"
+                className="object-contain"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/35 to-transparent" />
             </div>

@@ -1,5 +1,8 @@
 import { ArrowRight, Clock3 } from "lucide-react";
 import Link from "next/link";
+import { Yusei_Magic } from "next/font/google";
+
+const japaneseDisplay = Yusei_Magic({ subsets: ["latin"], weight: "400" });
 
 function NigiriPiece({ className }: { className?: string }) {
   return (
@@ -141,14 +144,11 @@ export function AboutSection() {
 
       <div className="mx-auto grid max-w-7xl gap-12 py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-28">
         <div className="max-w-2xl">
-          <p className="text-sm font-bold uppercase tracking-[0.22em] text-ginger">
+          <p className={`${japaneseDisplay.className} text-xl tracking-[0.08em] text-ginger`}>
             About Tsunami
           </p>
-          <h2 className="mt-3 font-display text-4xl font-bold leading-tight sm:text-5xl">
-            Fresh sushi, quick choices, and a counter built around the craft.
-          </h2>
-          <p className="mt-5 text-lg leading-8 text-rice/75">
-            Tsunami brings together sushi classics, crunchy rolls, chef creations, poke bowls, and sharing boxes made fresh to order.
+          <p className="mt-5 max-w-xl text-lg leading-8 text-rice/75">
+            Tsunami brings together sushi classics, crunchy rolls, chef creations, poke bowls, and sharing boxes made fresh to order. Tsunami Sushi serves precise nigiri, dramatic signature rolls, and seasonal omakase in a warm, intimate dining room built around the chef counter.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -159,10 +159,7 @@ export function AboutSection() {
               Read our story
               <ArrowRight className="size-5" aria-hidden="true" />
             </Link>
-            <div className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-rice/20 px-6 text-sm font-bold text-rice/82">
-              <Clock3 className="size-4 text-ginger" aria-hidden="true" />
-              Open daily
-            </div>
+            
           </div>
         </div>
 

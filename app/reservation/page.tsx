@@ -1,5 +1,8 @@
 import { ArrowLeft, ExternalLink, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
+import { Yusei_Magic } from "next/font/google";
+
+const japaneseDisplay = Yusei_Magic({ subsets: ["latin"], weight: "400" });
 
 const locations = [
   {
@@ -42,14 +45,11 @@ export default function ReservationPage() {
 
       <section className="px-5 pb-20 pt-8 sm:px-8 lg:pb-28 lg:pt-16">
         <div className="mx-auto max-w-7xl">
-          <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-tuna">
+          <div className="mx-auto max-w-3xl text-center">
+            <h1 className={`${japaneseDisplay.className} text-4xl tracking-[0.08em] text-tuna sm:text-5xl`}>
               Reservation
-            </p>
-            <h1 className="mt-3 font-display text-5xl font-bold leading-tight sm:text-6xl lg:text-7xl">
-              Choose your Tsunami Sushi location.
             </h1>
-            <p className="mt-5 text-lg leading-8 text-soy/78">
+            <p className="mt-20 text-lg leading-8 text-soy/78">
               Select the branch you want, check the map preview, then call the matching number to reserve your table.
             </p>
           </div>

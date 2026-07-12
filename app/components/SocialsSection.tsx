@@ -1,51 +1,73 @@
-import { ArrowRight, Facebook, Instagram, Music2 } from "lucide-react";
+import { Facebook, Instagram, Mail, Music2, Waves } from "lucide-react";
+
+const exploreLinks = ["About", "Menu", "Reservation", "Reviews"];
 
 const socialLinks = [
-  { name: "Instagram", icon: Instagram, href: "#", handle: "@tsunamisushi", text: "Daily rolls, boxes, and behind-the-counter moments" },
-  { name: "TikTok", icon: Music2, href: "#", handle: "@tsunamisushi", text: "Short clips from the kitchen and new menu drops" },
-  { name: "Facebook", icon: Facebook, href: "#", handle: "Tsunami Sushi", text: "Hours, updates, offers, and customer posts" }
+  { name: "Instagram", icon: Instagram, href: "https://www.instagram.com/tsunami_sushilab/" },
+  { name: "TikTok", icon: Music2, href: "https://www.tiktok.com/@tsunami.sushi.lab1" },
+  { name: "Facebook", icon: Facebook, href: "https://www.facebook.com/profile.php?id=100064051177685" },
+  { name: "Email", icon: Mail, href: "mailto:tsunamisushi2021@gmail.com" }
 ];
 
 export function SocialsSection() {
   return (
-    <section id="socials" className="px-5 pb-20 sm:px-8 lg:pb-28">
-      <div className="mx-auto max-w-7xl rounded-lg border border-soy/10 bg-white/72 p-6 shadow-soft backdrop-blur sm:p-8 lg:p-10">
-        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+    <footer id="socials" className="bg-ink px-5 pt-16 pb-8 text-rice sm:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-10 border-b border-rice/10 pb-10 sm:grid-cols-[1.3fr_1fr_1fr]">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-tuna">
-              Socials
+            <a href="#top" className="inline-flex items-center gap-2">
+              <span className="grid size-9 place-items-center rounded-full bg-tuna text-rice">
+                <Waves className="size-4" aria-hidden="true" />
+              </span>
+              <span className="font-display text-2xl font-bold">Tsunami Sushi</span>
+            </a>
+            <p className="mt-4 max-w-xs text-sm leading-6 text-rice/60">
+              Modern sushi, fast choices, and a counter built around the craft.
             </p>
-            <h2 className="mt-3 font-display text-5xl font-bold leading-tight text-ink sm:text-6xl">
-              Follow the drops, boxes, and new rolls.
-            </h2>
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {socialLinks.map(({ icon: Icon, ...link }) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="group flex min-h-36 flex-col justify-between rounded-lg border border-soy/10 bg-rice p-5 transition hover:-translate-y-1 hover:border-tuna hover:shadow-soft focus:outline-none focus:ring-2 focus:ring-tuna"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="grid size-10 place-items-center rounded-full bg-ink text-rice transition group-hover:bg-tuna">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <ArrowRight className="size-4 text-soy/35 transition group-hover:translate-x-1 group-hover:text-tuna" aria-hidden="true" />
-                </div>
-                <div className="mt-5">
-                  <p className="font-display text-2xl font-bold text-ink transition group-hover:text-tuna">
-                    {link.name}
-                  </p>
-                  <p className="mt-1 text-xs font-bold uppercase tracking-[0.12em] text-soy/45">
-                    {link.handle}
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-soy/68">{link.text}</p>
-                </div>
-              </a>
-            ))}
+
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rice/40">
+              Explore
+            </p>
+            <ul className="mt-4 space-y-3 text-sm">
+              {exploreLinks.map((item) => (
+                <li key={item}>
+                  <a
+                    href={`#${item.toLowerCase()}`}
+                    className="text-rice/70 transition hover:text-tuna"
+                  >
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rice/40">
+              Follow
+            </p>
+            <div className="mt-4 flex gap-3">
+              {socialLinks.map(({ name, icon: Icon, href }) => (
+                <a
+                  key={name}
+                  href={href}
+                  aria-label={name}
+                  className="grid size-10 place-items-center rounded-full border border-rice/15 text-rice/75 transition hover:border-tuna hover:text-tuna focus:outline-none focus:ring-2 focus:ring-tuna"
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
+
+        <div className="flex flex-col gap-2 pt-6 text-xs text-rice/40 sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; {new Date().getFullYear()} Tsunami Sushi. All rights reserved.</p>
+          <p>Tunis, Tunisia</p>
+        </div>
       </div>
-    </section>
+    </footer>
   );
 }

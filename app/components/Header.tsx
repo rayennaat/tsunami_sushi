@@ -9,12 +9,10 @@ export function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
         <a
           href="#top"
-          className="flex min-h-11 items-center gap-3 rounded-full bg-rice/90 px-3 text-ink shadow-sm backdrop-blur transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-tuna focus:ring-offset-2 focus:ring-offset-rice"
+          className="flex min-h-11 items-center gap-2 rounded-full bg-rice/90 px-3 text-ink shadow-sm backdrop-blur transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-tuna focus:ring-offset-2 focus:ring-offset-rice"
           aria-label="Tsunami Sushi home"
         >
-          <span className="grid size-9 place-items-center rounded-full bg-tuna text-rice">
-            <Image src="/logo1.png" alt="" width={28} height={28} className="size-9 rounded-full object-cover" aria-hidden="true" />
-          </span>
+            <Image src="/logo2.png" alt="" width={28} height={28} className="size-10 rounded-full object-cover" aria-hidden="true" />
           <span className="font-display text-xl font-bold pr-0">Tsunami Sushi</span>
         </a>
 

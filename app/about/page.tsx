@@ -6,7 +6,7 @@ const aboutImage =
   "/pic1.png";
 
 const aboutImage2 =
-  "/pic8.jpg";
+  "/about22.png";
 
 
 const hours = [

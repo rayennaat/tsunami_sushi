@@ -1,82 +1,98 @@
-import { ArrowUpRight, MapPin, Star } from "lucide-react";
+"use client";
 
-const googleMapsProfileUrl =
-  "https://www.google.com/maps/place/Tsunami+Sushi+jardin+d%E2%80%99El+Menzah2/@36.8612703,10.0920613,14z/data=!4m10!1m2!2m1!1sTsunami+Sushi!3m6!1s0x12fd336befcaa3ab:0x72d95bf56df7bd3a!8m2!3d36.8612703!4d10.1301701!15sCg1Uc3VuYW1pIFN1c2hpkgETamFwYW5lc2VfcmVzdGF1cmFudOABAA!16s%2Fg%2F11z7ptwttj?entry=ttu&g_ep=EgoyMDI2MDcwNi4wIKXMDSoASAFQAw%3D%3D";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { Yusei_Magic } from "next/font/google";
+import { useState } from "react";
+
+const japaneseDisplay = Yusei_Magic({ subsets: ["latin"], weight: "400" });
 
 const googleReviews = [
   {
-    tag: "On the sushi",
+    tag: "Bader El Kefi",
     rating: "5.0",
-    text: "Fresh sushi, generous portions, and a team that makes the whole dinner feel easy."
+    text: "An exceptional experience! The sushi is impeccably fresh, the flavors perfectly balanced, and the presentation refined. The service is warm and attentive, making the meal even more enjoyable. The restaurant's atmosphere is friendly and elegant, ideal for dinner with friends or family. I highly recommend this restaurant."
   },
   {
-    tag: "On the rolls",
+    tag: "Sabrine Mannai",
     rating: "5.0",
-    text: "The crunchy rolls and poke bowls are the kind of order you remember the next day."
+    text: "Very good sushi restaurant! The dishes are fresh and delicious. The service is fast, there's not much of a wait, and the staff is welcoming. The atmosphere is pleasant and clean. I highly recommend it."
   },
   {
-    tag: "On the service",
+    tag: "Amani Zerelli",
     rating: "5.0",
-    text: "Fast service, clean flavors, and a menu with something for everyone at the table."
+    text: "I have ordered several times via an app, and the dishes have been delicious, presentable, and well-packaged every time. I recommend it for those who like good, fresh sushi."
+  },
+  {
+    tag: "Limam Asma",
+    rating: "5.0",
+    text: "Excellent experience! We had sushi and noodles, both delicious and well-prepared. The sushi rice was perfectly seasoned, and the ingredients were very fresh, while the noodles were flavorful and generously filled. Friendly service and a warm atmosphere. Highly recommended!"
   }
 ];
 
 export function ReviewsSection() {
+  const [activeReview, setActiveReview] = useState(0);
+  const review = googleReviews[activeReview];
+
+  const showPreviousReview = () => {
+    setActiveReview((current) =>
+      current === 0 ? googleReviews.length - 1 : current - 1
+    );
+  };
+
+  const showNextReview = () => {
+    setActiveReview((current) => (current + 1) % googleReviews.length);
+  };
+
   return (
     <section id="reviews" className="bg-nori px-5 py-20 text-rice sm:px-8 lg:py-28">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-ginger">
-              Google Maps reviews
-            </p>
-            <h2 className="mt-3 font-display text-5xl font-bold leading-tight sm:text-6xl">
-              Social proof before the first bite.
-            </h2>
-          </div>
-          <div className="rounded-lg border border-rice/12 bg-rice/7 p-5">
-            <div className="flex items-center gap-3">
-              <Star className="size-6 fill-ginger text-ginger" aria-hidden="true" />
-              <p className="font-display text-4xl font-bold">Google reviews</p>
-            </div>
-            <p className="mt-3 text-sm leading-6 text-rice/68">
-              Read verified customer feedback and find Tsunami Sushi on Google Maps.
-            </p>
-            <a
-              href={googleMapsProfileUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-rice px-6 text-sm font-bold text-ink transition hover:bg-ginger focus:outline-none focus:ring-2 focus:ring-ginger focus:ring-offset-2 focus:ring-offset-nori"
-            >
-              <MapPin className="size-4" aria-hidden="true" />
-              Open Google Maps
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
+      <div className="mx-auto flex max-w-7xl flex-col items-center text-center">
+        <h2
+          className={`${japaneseDisplay.className} text-5xl uppercase leading-none tracking-[0.08em] text-ginger sm:text-6xl lg:text-7xl`}
+        >
+          Reviews
+        </h2>
+        <p className="mt-5 text-xs font-bold uppercase tracking-[0.28em] text-rice/65 sm:text-sm">
+          Consistently delicious
+        </p>
+
+        <div className="mt-10 flex h-[390px] w-full flex-col items-center justify-center sm:mt-12 sm:h-[350px] lg:h-[320px]">
+          <blockquote
+            key={activeReview}
+            className="mx-auto max-w-4xl px-1 font-display text-lg leading-relaxed text-rice sm:px-6 sm:text-xl lg:text-2xl lg:leading-relaxed"
+            aria-live="polite"
+          >
+            “{review.text}”
+          </blockquote>
+          <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-rice">
+            {review.tag}
+          </p>
+          <div
+            className="mt-4 flex items-center justify-center gap-1 text-ginger"
+            aria-label={`${review.rating} out of 5 stars`}
+          >
+            {Array.from({ length: 5 }).map((_, starIndex) => (
+              <Star key={starIndex} className="size-4 fill-current" aria-hidden="true" />
+            ))}
           </div>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {googleReviews.map((review, index) => (
-            <article
-              key={review.text}
-              className={`rounded-lg border border-rice/12 bg-rice p-6 text-ink shadow-sm transition hover:-translate-y-1 hover:rotate-0 ${
-                index === 0 ? "md:-rotate-1" : index === 2 ? "md:rotate-1" : "md:rotate-0"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-4 border-b border-dashed border-soy/20 pb-4">
-                <p className="text-sm font-bold uppercase tracking-[0.14em] text-tuna">{review.tag}</p>
-                <div className="flex items-center gap-1 text-ginger">
-                  {Array.from({ length: 5 }).map((_, starIndex) => (
-                    <Star key={starIndex} className="size-3.5 fill-current" aria-hidden="true" />
-                  ))}
-                </div>
-              </div>
-              <p className="mt-4 font-display text-lg leading-7 text-soy/85">{review.text}</p>
-              <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-soy/45">
-                Google Maps · {review.rating}
-              </p>
-            </article>
-          ))}
+        <div className="mt-8 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={showPreviousReview}
+            aria-label="Show previous review"
+            className="grid size-12 place-items-center rounded-full border border-rice/30 text-rice transition hover:border-ginger hover:bg-ginger hover:text-nori focus:outline-none focus:ring-2 focus:ring-ginger focus:ring-offset-2 focus:ring-offset-nori"
+          >
+            <ChevronLeft className="size-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={showNextReview}
+            aria-label="Show next review"
+            className="grid size-12 place-items-center rounded-full border border-rice/30 text-rice transition hover:border-ginger hover:bg-ginger hover:text-nori focus:outline-none focus:ring-2 focus:ring-ginger focus:ring-offset-2 focus:ring-offset-nori"
+          >
+            <ChevronRight className="size-5" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>
